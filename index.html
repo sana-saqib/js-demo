@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JS Fundamentals — 3 Demos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #14151a; --panel: #1b1d24; --panel-2: #21232c; --border: #2c2f3a;
+    --text: #eae8e3; --text-dim: #9a9ba7; --accent: #f2b134; --accent-2: #5fb3a3;
+    --font-display: 'Space Grotesk', sans-serif; --font-body: 'Inter', sans-serif; --font-mono: 'JetBrains Mono', monospace;
+  }
+  *{ box-sizing: border-box; }
+  body{ margin:0; background: var(--bg); color: var(--text); font-family: var(--font-body); min-height:100vh; padding: 64px 20px 80px; }
+  .stage{ max-width: 720px; margin: 0 auto; }
+  .eyebrow{ font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 14px; }
+  h1{ font-family: var(--font-display); font-size: 2.8rem; margin: 0 0 14px; }
+  .lede{ color: var(--text-dim); font-size: 1.08rem; max-width: 56ch; margin: 0 0 44px; }
+  .cards{ display: grid; gap: 16px; }
+  .card{ display:flex; gap:20px; align-items: flex-start; background: var(--panel); border:1px solid var(--border); border-radius: 12px; padding: 24px 26px; text-decoration:none; color: var(--text); transition: border-color 0.15s ease, transform 0.15s ease; }
+  .card:hover{ border-color: var(--accent); transform: translateY(-2px); }
+  .card-num{ font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); border:1px solid var(--border); border-radius:6px; padding: 6px 10px; flex-shrink:0; }
+  .card-title{ font-family: var(--font-display); font-size: 1.3rem; margin: 0 0 6px; }
+  .card-tags{ font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-2); margin-bottom: 6px; }
+  .card-desc{ color: var(--text-dim); font-size: 0.92rem; margin: 0; }
+</style>
+</head>
+<body>
+  <main class="stage">
+    <div class="eyebrow">JS FUNDAMENTALS</div>
+    <h1>Three small demos</h1>
+    <p class="lede">Vanilla HTML, CSS, and JavaScript — no build step, no frameworks. Open any demo's <code>index.html</code> directly in a browser, or click through below.</p>
+
+    <div class="cards">
+      <a class="card" href="counter/index.html">
+        <span class="card-num">01</span>
+        <div>
+          <div class="card-tags">SCOPE · CLOSURES · HOISTING</div>
+          <h2 class="card-title">Counter</h2>
+          <p class="card-desc">A counter built from a closure — increment, decrement, and reset all share one private variable.</p>
+        </div>
+      </a>
+      <a class="card" href="todo/index.html">
+        <span class="card-num">02</span>
+        <div>
+          <div class="card-tags">DOM MANIPULATION · EVENTS</div>
+          <h2 class="card-title">To-Do List</h2>
+          <p class="card-desc">Tasks are built and updated live in the DOM, with one delegated click listener handling every row.</p>
+        </div>
+      </a>
+      <a class="card" href="quiz/index.html">
+        <span class="card-num">03</span>
+        <div>
+          <div class="card-tags">PROMISES · ASYNC/AWAIT</div>
+          <h2 class="card-title">Quiz</h2>
+          <p class="card-desc">Questions are "fetched" from a fake, delayed API using Promises — with a real error path to try.</p>
+        </div>
+      </a>
+    </div>
+  </main>
+</body>
+</html>

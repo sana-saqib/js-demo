@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz — Promises Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="../index.html">&larr; all demos</a>
+
+  <main class="stage">
+    <div class="eyebrow">DEMO 03 · PROMISES</div>
+    <h1>Quiz</h1>
+    <p class="lede">Questions are "fetched" from a fake API that takes a moment to respond — a stand-in for a real network request.</p>
+
+    <section class="panel quiz-panel" id="quizPanel">
+      <div class="quiz-loading" id="loadingState">
+        <div class="spinner"></div>
+        <span id="loadingText">Fetching questions…</span>
+      </div>
+    </section>
+
+    <section class="panel explain-panel">
+      <h2>What's actually happening</h2>
+      <p>Instead of real questions typed straight into the HTML, they're returned by <code>fetchQuestions()</code> — a function in <code>script.js</code> that returns a <strong>Promise</strong> and resolves it after a simulated delay with <code>setTimeout</code>, the way a real server response would arrive later, not instantly.</p>
+      <p>The page calls that function with <code>async/await</code> inside a <code>try/catch</code> block, so it can pause until the data is ready without freezing anything else on the page, and can handle a failed request gracefully. Roughly one in six loads is scripted to fail on purpose, so you can click "Try again" and see the <code>.catch</code>-equivalent error path.</p>
+      <p>Submitting an answer also "reports the score" through a second promise-returning function, showing the same pattern used twice: kick off async work, await it, update the UI once it settles.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

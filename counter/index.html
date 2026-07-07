@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Counter — Closures &amp; Scope Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="../index.html">&larr; all demos</a>
+
+  <main class="stage">
+    <div class="eyebrow">DEMO 01 · CLOSURES, SCOPE &amp; HOISTING</div>
+    <h1>Counter</h1>
+    <p class="lede">A tiny counter where every button reads and writes a variable it can't see directly — it only remembers it.</p>
+
+    <section class="panel counter-panel">
+      <div class="count-display" id="countDisplay">0</div>
+      <div class="controls">
+        <button class="btn btn-ghost" id="decBtn" aria-label="Decrement">−</button>
+        <button class="btn btn-accent" id="resetBtn">Reset</button>
+        <button class="btn btn-ghost" id="incBtn" aria-label="Increment">+</button>
+      </div>
+      <div class="step-row">
+        <label for="stepInput">Step size</label>
+        <input type="number" id="stepInput" value="1" min="1" max="50">
+      </div>
+      <div class="log" id="log">
+        <div class="log-line log-muted">// interactions will log here</div>
+      </div>
+    </section>
+
+    <section class="panel explain-panel">
+      <h2>What's actually happening</h2>
+      <p>Each counter on this page is built by calling <code>createCounter()</code>. That function declares a variable <code>count</code> and returns three inner functions (<code>increment</code>, <code>decrement</code>, <code>reset</code>) that all share access to it.</p>
+      <p>Once <code>createCounter()</code> finishes running, <code>count</code> would normally disappear — except the returned functions form a <strong>closure</strong> over it, keeping it alive in memory for as long as those functions exist. That's why clicking the buttons keeps updating the <em>same</em> number instead of resetting every click.</p>
+      <p>Open <code>script.js</code> to see two things flagged with comments: a <strong>hoisting</strong> quirk with <code>var</code> vs <code>let</code>, and how block <strong>scope</strong> keeps the loop variable in the step-history log from leaking out.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

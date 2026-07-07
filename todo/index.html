@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To-Do — DOM &amp; Events Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="../index.html">&larr; all demos</a>
+
+  <main class="stage">
+    <div class="eyebrow">DEMO 02 · DOM MANIPULATION &amp; EVENTS</div>
+    <h1>To-Do List</h1>
+    <p class="lede">Every row here is built and updated by JavaScript reaching into the page — nothing is pre-written in the HTML.</p>
+
+    <section class="panel">
+      <form id="addForm" class="add-row">
+        <input type="text" id="taskInput" placeholder="Add a task…" autocomplete="off">
+        <button type="submit" class="btn btn-accent">Add</button>
+      </form>
+
+      <div class="filter-row">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="active">Active</button>
+        <button class="filter-btn" data-filter="done">Done</button>
+        <span class="spacer"></span>
+        <span class="count" id="itemCount">0 items</span>
+      </div>
+
+      <ul id="taskList" class="task-list"></ul>
+
+      <p class="empty-state" id="emptyState">Nothing here yet — add your first task above.</p>
+    </section>
+
+    <section class="panel explain-panel">
+      <h2>What's actually happening</h2>
+      <p>Submitting the form calls <code>document.createElement</code> to build a new <code>&lt;li&gt;</code>, sets its content, and appends it to the list with <code>appendChild</code>. That's direct <strong>DOM manipulation</strong> — the tree of elements the browser renders is being edited live.</p>
+      <p>The checkbox, delete button, and text label inside each task don't get their own individual <code>addEventListener</code>. Instead, one listener sits on the parent <code>&lt;ul&gt;</code> and uses <strong>event delegation</strong>: it checks <code>event.target</code> to figure out what was actually clicked. This works because of <strong>event bubbling</strong> — a click on a child element travels up through its ancestors, so the parent gets a chance to handle it too.</p>
+      <p>That single trick means new tasks added later automatically work with the same listener — no need to re-attach anything.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
